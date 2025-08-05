@@ -1,0 +1,26 @@
+version: '1.0'
+
+services:
+  source-1:
+    build: ./clinic
+    container_name: clinic
+    ports:
+      - "5437:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./clinic/clinic.sql:/docker-entrypoint-initdb.d/init.sql
+  
+  source-2:
+    build: ./clinic-ops
+    container_name: clinic-ops
+    ports:
+      - "5438:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB2}
+    volumes:
+      - ./clinic-ops/clinic_ops.sql:/docker-entrypoint-initdb.d/init.sql

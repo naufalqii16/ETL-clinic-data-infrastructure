@@ -1,0 +1,3 @@
+ipykernel
+pyspark
+python-dotenv
